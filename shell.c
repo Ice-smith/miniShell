@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #define COMMAND_BUFFER_SIZE 1024
 #define MAX_ARGS 64
@@ -22,7 +23,7 @@ char** tokenize_command(char command[]){
     command_args[i] = NULL;
     
     for (int j = 0; j < i; j++) {
-        printf(" tokenized value %d: %s\n",j, command_args[j]);
+        printf(" tokenized value %d: [%s]\n",j, command_args[j]);
     }
     return command_args;
     
@@ -44,6 +45,8 @@ char* store_command(){
         printf("command to long");
         exit(EXIT_SUCCESS);
     }
+
+    command_buffer[strcspn(command_buffer, "\n")] = '\0';
     // printf("contains: %s\n", command_buffer);
      return command_buffer;
 }
@@ -53,4 +56,8 @@ int main(){
     char *command_buffer = store_command();
     char **tokens = tokenize_command(command_buffer);
 
+    int pid = fork();
+    if (pid == 0){
+        execvp(tokens[0], tokens);
+    }
 }
