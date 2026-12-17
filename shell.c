@@ -28,17 +28,15 @@ char** tokenize_command(char command[]){
     
 }
 
-
-int main(){
-    printf("miniShell$ ");
-
-    char command_buffer[COMMAND_BUFFER_SIZE];
-    fgets(command_buffer, sizeof(command_buffer), stdin);
+char* store_command(){
+   // char command_buffer[COMMAND_BUFFER_SIZE];
+    char *command_buffer = malloc(COMMAND_BUFFER_SIZE);
+    fgets(command_buffer, COMMAND_BUFFER_SIZE, stdin);
 
     bool command_too_long = false;
 
     while (strchr(command_buffer, '\n') == NULL){
-        fgets(command_buffer, sizeof(command_buffer), stdin);
+        fgets(command_buffer, COMMAND_BUFFER_SIZE, stdin);
         command_too_long = true;
     }
 
@@ -46,7 +44,13 @@ int main(){
         printf("command to long");
         exit(EXIT_SUCCESS);
     }
-    printf("contains: %s\n", command_buffer);
+    // printf("contains: %s\n", command_buffer);
+     return command_buffer;
+}
+
+int main(){
+    printf("miniShell$ ");
+    char *command_buffer = store_command();
     char **tokens = tokenize_command(command_buffer);
 
 }
