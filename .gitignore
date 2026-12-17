@@ -1,4 +1,5 @@
 shell
+tokenizer.c
 
 # Prerequisites
 *.d

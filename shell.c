@@ -4,6 +4,30 @@
 #include <stdlib.h>
 
 #define COMMAND_BUFFER_SIZE 1024
+#define MAX_ARGS 64
+
+
+char** tokenize_command(char command[]){
+    char *ptr = command;
+
+    char** command_args = malloc(MAX_ARGS * sizeof(char*));
+
+    char *token;
+    int i = 0;
+    
+    while((token = strsep(&ptr, " ")) != NULL) {
+        command_args[i] = token;
+        i++;
+    }
+    command_args[i] = NULL;
+    
+    for (int j = 0; j < i; j++) {
+        printf(" tokenized value %d: %s\n",j, command_args[j]);
+    }
+    return command_args;
+    
+}
+
 
 int main(){
     printf("miniShell$ ");
@@ -23,5 +47,6 @@ int main(){
         exit(EXIT_SUCCESS);
     }
     printf("contains: %s\n", command_buffer);
+    char **tokens = tokenize_command(command_buffer);
 
 }
