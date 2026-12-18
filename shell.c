@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <sys/wait.h>
 
 #define COMMAND_BUFFER_SIZE 1024
 #define MAX_ARGS 64
@@ -51,13 +52,44 @@ char* store_command(){
      return command_buffer;
 }
 
-int main(){
-    printf("miniShell$ ");
-    char *command_buffer = store_command();
-    char **tokens = tokenize_command(command_buffer);
-
+int execute_command(char **tokens){
     int pid = fork();
+
+    if (pid == -1) {
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
     if (pid == 0){
         execvp(tokens[0], tokens);
+        perror("execvp");
+        exit(EXIT_FAILURE);
     }
+
+    int status;
+    if (waitpid(pid, &status, 0) == -1) {
+        exit(EXIT_FAILURE);
+    }
+    return 0;
+}
+
+int shell_loop(){
+    while (true){
+        printf("miniShell$ ");
+
+        char *command_buffer = store_command();
+        char **tokens = tokenize_command(command_buffer);
+
+        if (*tokens[0] != '\0') {
+            execute_command(tokens);
+        }
+        
+        free(command_buffer);
+        free(tokens);
+    }
+
+}
+
+int main(){
+    shell_loop();
 }
