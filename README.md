@@ -9,8 +9,8 @@
 
 - [x] Implement command prompt and input storage
 - [x] Tokenise command input into an argument array
-- [ ] Execute tokenised commands using `fork()`, `execvp()` and `waitpid()`
-- [ ] Implement a continuous shell loop to accept multiple commands
+- [x] Execute tokenised commands using `fork()`, `execvp()` and `waitpid()`
+- [x] Implement a continuous shell loop to accept multiple commands
 - [ ] Implement built-in commands (`exit`, `cd`, `pwd`)
 - [ ] Implement basic error handling
 
