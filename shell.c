@@ -24,7 +24,7 @@ char** tokenize_command(char command[]){
     command_args[i] = NULL;
     
     for (int j = 0; j < i; j++) {
-        printf(" tokenized value %d: [%s]\n",j, command_args[j]);
+        printf(" tokenized value %d: [%s]\n",j, command_args[j]); //debugging tool
     }
     return command_args;
     
@@ -73,7 +73,7 @@ int execute_command(char **tokens){
     return 0;
 }
 
-int shell_loop(){
+void shell_loop(){
     while (true){
         printf("miniShell$ ");
 
@@ -81,6 +81,12 @@ int shell_loop(){
         char **tokens = tokenize_command(command_buffer);
 
         if (*tokens[0] != '\0') {
+            if (strcmp(tokens[0], "exit") == 0) {
+                free(command_buffer);
+                free(tokens);
+                break;
+            }
+
             execute_command(tokens);
         }
         
