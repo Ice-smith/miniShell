@@ -92,6 +92,13 @@ void shell_loop(){
                 if (chdir(tokens[1]) == -1) {
                     perror("cd");
                 }
+            } else if (strcmp(tokens[0], "pwd") == 0) {
+                char pwd_buffer[128]; // could make the size more dynamic
+                if (getcwd(pwd_buffer, 128) == NULL) {
+                    perror("pwd");
+                }
+                printf("%s\n", pwd_buffer);
+
             } else {
                 execute_command(tokens);
             }
