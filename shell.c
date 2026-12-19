@@ -24,7 +24,7 @@ char** tokenize_command(char command[]){
     command_args[i] = NULL;
     
     for (int j = 0; j < i; j++) {
-        printf(" tokenized value %d: [%s]\n",j, command_args[j]); //debugging tool
+        // printf(" tokenized value %d: [%s]\n",j, command_args[j]); //debugging tool
     }
     return command_args;
     
@@ -87,7 +87,14 @@ void shell_loop(){
                 break;
             }
 
-            execute_command(tokens);
+            if (strcmp(tokens[0], "cd") == 0) {
+                // may need error control incase of no directory
+                if (chdir(tokens[1]) == -1) {
+                    perror("cd");
+                }
+            } else {
+                execute_command(tokens);
+            }
         }
         
         free(command_buffer);
