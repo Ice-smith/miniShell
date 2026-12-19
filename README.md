@@ -11,7 +11,7 @@
 - [x] Tokenise command input into an argument array
 - [x] Execute tokenised commands using `fork()`, `execvp()` and `waitpid()`
 - [x] Implement a continuous shell loop to accept multiple commands
-- [ ] Implement built-in commands (`exit`, `cd`, `pwd`)
+- [x] Implement built-in commands (`exit`, `cd`, `pwd`)
 - [ ] Implement basic error handling
 
 ### Phase 2: Input and Output
